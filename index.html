@@ -97,11 +97,22 @@ canvas { display: block; width: 100vw; height: 100vh; }
   position: fixed; inset: 0; display: grid; place-items: center; padding: 16px;
   text-align: center; color: var(--ink-dim); font-size: .95rem;
 }
+
+/* visit counter (functions/api/visits.js); hidden when the counter cannot be reached */
+.visits {
+  position: fixed; z-index: 20; pointer-events: none;
+  padding: 6px 12px; border-radius: 999px; font: 500 .76rem/1.2 system-ui, sans-serif;
+  color: rgba(255,255,255,.78); background: rgba(10,14,24,.55); border: 1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-variant-numeric: tabular-nums;
+}
+.visits { left: 16px; top: 16px; }
+@media (max-width: 520px) { .visits { font-size: .7rem; padding: 4px 10px; } }
 </style>
 </head>
 <body>
 
 <canvas id="c" aria-label="Northern lights drawn as coloured characters over a starry sky, a dark treeline and a frozen lake that mirrors them. Space pauses, H changes the cell size, R restarts."></canvas>
+<div class="visits" id="visits" hidden></div>
 <p class="hud" id="hud-bl"></p>
 <p class="hud" id="hud-tr"></p>
 
@@ -547,6 +558,25 @@ resize();
 requestAnimationFrame(frame);
 // test hook: draw one exact moment synchronously, without waiting for the animation loop
 window.__app = { state, activity, drawAt: (t) => { state.t = t; setPaused(true); return draw(true); } };
+
+// visit counter: one visit per browser per day, counted by functions/api/visits.js on Cloudflare.
+// If the counter cannot be reached (for example on a local server) it stays hidden.
+(async function showVisits() {
+  const el = document.getElementById('visits');
+  const key = 'aurora-visit-day';
+  const today = new Date().toISOString().slice(0, 10);
+  let counted = false;
+  try { counted = localStorage.getItem(key) === today; } catch (e) { /* storage blocked: count once per load */ }
+  try {
+    const res = await fetch('/api/visits', { method: counted ? 'GET' : 'POST', headers: { accept: 'application/json' } });
+    if (!res.ok) return;
+    const { count } = await res.json();
+    if (!Number.isFinite(count)) return;
+    try { localStorage.setItem(key, today); } catch (e) { /* fine */ }
+    el.textContent = `${new Intl.NumberFormat('en-US').format(count)} ${count === 1 ? 'visit' : 'visits'}`;
+    el.hidden = false;
+  } catch (e) { /* no counter: nothing to show */ }
+})();
 </script>
 </body>
 </html>
