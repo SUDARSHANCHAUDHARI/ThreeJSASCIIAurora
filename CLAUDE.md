@@ -1,4 +1,4 @@
-# Claude Code — ASCIIAurora
+# Claude Code — ThreeJSASCIIAurora
 
 Shared instructions live in `AGENTS.md`. Claude Code does not read `AGENTS.md` by itself, so the import below is what loads it.
 

@@ -1,10 +1,10 @@
-# ASCIIAurora
+# ThreeJSASCIIAurora
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![three.js r170](https://img.shields.io/badge/three.js-r170-black) ![WebGL](https://img.shields.io/badge/platform-WebGL-blue)
 
 > Northern lights drawn as coloured ASCII characters over a starry sky, a dark treeline and a frozen lake that mirrors them, rendered live with three.js.
 
-ASCIIAurora is a single-page WebGL piece. Three aurora curtains ripple and fold above a spruce treeline, stars and shooting stars fill the sky, and a frozen lake with snow drifts and cracks reflects it all. Every part of the picture is a coloured character on a grid. It is for anyone who wants a calm northern night in a browser tab.
+ThreeJSASCIIAurora is a single-page WebGL piece. Three aurora curtains ripple and fold above a spruce treeline, stars and shooting stars fill the sky, and a frozen lake with snow drifts and cracks reflects it all. Every part of the picture is a coloured character on a grid. It is for anyone who wants a calm northern night in a browser tab.
 
 ## Overview
 
@@ -28,8 +28,8 @@ The scene is worked out once per grid cell, not once per pixel, and each cell is
 Open the page through any static file server:
 
 ```sh
-git clone https://github.com/SUDARSHANCHAUDHARI/ASCIIAurora.git
-cd ASCIIAurora
+git clone https://github.com/SUDARSHANCHAUDHARI/ThreeJSASCIIAurora.git
+cd ThreeJSASCIIAurora
 python3 -m http.server 8080
 # open http://localhost:8080
 ```
