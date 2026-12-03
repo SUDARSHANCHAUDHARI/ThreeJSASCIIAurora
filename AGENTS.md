@@ -1,8 +1,8 @@
-# ASCIIAurora Repository Instructions
+# ThreeJSASCIIAurora Repository Instructions
 
 ## Scope
 
-ASCIIAurora is a single static page, `index.html`, with no build step and no image files: the character atlas is drawn on a canvas at load. Node checks live in `checks/`. Its runtime is three.js r170 (ES modules from jsDelivr through an import map, pinned to an exact version) and Google Fonts. Do not add a framework, bundler, backend or analytics unless the project owner explicitly asks.
+ThreeJSASCIIAurora is a single static page, `index.html`, with no build step and no image files: the character atlas is drawn on a canvas at load. Node checks live in `checks/`. Its runtime is three.js r170 (ES modules from jsDelivr through an import map, pinned to an exact version) and Google Fonts. Do not add a framework, bundler, backend or analytics unless the project owner explicitly asks.
 
 ## Behavior contracts
 
@@ -11,7 +11,7 @@ ASCIIAurora is a single static page, `index.html`, with no build step and no ima
 - The HUD shows aurora `min(100, round(act · 100))` %, kp `round(act · 7 - 1.2 + 1.5 · surge)` clamped to 0..9, and the number of star-class cells, read back from the GPU every 400 ms.
 - A shooting star starts 0.8 s into each 5.5 s slot and lives 0.9 s; its start and heading come from a seeded hash of its slot number, so the same second always shows the same star.
 - Cells are 1.5 times taller than wide; cell widths are 4, 5, 6, 8, 10 and 12 CSS px, default 6. The grid is anchored to the top-left corner.
-- The terminal version in `PythonProjects/ASCIIAuroraTerminal/aurora.py` uses the same timeline formulas and the same `GLYPHS` table. If one changes, change the other.
+- The terminal version in `PythonProjects/PythonASCIIAuroraTerminal/aurora.py` uses the same timeline formulas and the same `GLYPHS` table. If one changes, change the other.
 - `Space` pauses, `H` steps the cell size, `R` restarts. The panel's **Playback** (Play, Pause, Restart), **Cell size** and **Speed** (0 to 3×, scales the scene clock) stay in sync with the keys through `aria-pressed`. Shortcuts ignore keys held with Cmd, Ctrl or Alt, and `Space` on a focused button or slider belongs to that control.
 - `window.__app` (`state`, `activity`, `drawAt(t)`) is the test hook. `drawAt(t)` draws that exact moment synchronously, pauses, and returns the HUD line. `?t=` sets the start time.
 - The hamburger button opens and closes the settings with correct `aria-expanded`. Elements with `hidden` stay hidden: the `[hidden] { display: none !important; }` rule beats the `display: grid` on `.panel` and `.nogl`.
